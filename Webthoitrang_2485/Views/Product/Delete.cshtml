@@ -1,0 +1,24 @@
+﻿@model Webthoitrang_2485.Models.Product
+
+<div class="card p-4 shadow text-center">
+
+    <h3>Delete Product</h3>
+
+    <p>Are you sure you want to delete <b>@Model.Name</b> ?</p>
+
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl" width="200" class="mb-3 rounded">
+    }
+
+    <form asp-action="DeleteConfirmed" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <button class="btn btn-danger">Delete</button>
+
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+    </form>
+
+</div>

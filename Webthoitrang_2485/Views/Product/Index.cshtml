@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Webthoitrang_2485.Models.Product>
+
+<h2 class="mb-4">Products</h2>
+
+<div class="row">
+
+    @foreach (var product in Model)
+    {
+        <div class="col-md-3 mb-4">
+
+            <div class="card product-card">
+
+                @if (!string.IsNullOrEmpty(product.ImageUrl))
+                {
+                    <img src="@product.ImageUrl" class="card-img-top product-img" />
+                }
+
+                <div class="product-info">
+
+                    <h5>@product.Name</h5>
+
+                    <p class="product-price">@product.Price VNĐ</p>
+
+                    <p>@product.Category?.Name</p>
+
+                    <div class="d-flex justify-content-between mt-3">
+
+                        <a asp-action="Display" asp-route-id="@product.Id"
+                           class="btn btn-outline-primary btn-sm btn-hover">
+                            View
+                        </a>
+
+                        <a asp-action="Update" asp-route-id="@product.Id"
+                           class="btn btn-outline-warning btn-sm btn-hover">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete" asp-route-id="@product.Id"
+                           class="btn btn-outline-danger btn-sm btn-hover">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    }
+
+</div>
