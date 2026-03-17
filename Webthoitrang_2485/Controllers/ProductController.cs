@@ -2,9 +2,11 @@
 using Webthoitrang_2485.Repositories;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-
+using Microsoft.AspNetCore.Authorization;
 namespace Webthoitrang_2485.Controllers
 {
+    [Area("Admin")]
+    [Authorize(Roles = SD.Role_Admin)]
 
     public class ProductController : Controller
     {
