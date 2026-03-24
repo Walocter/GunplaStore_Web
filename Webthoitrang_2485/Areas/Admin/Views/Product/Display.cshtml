@@ -1,0 +1,50 @@
+﻿@model Webthoitrang_2485.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container mt-5 mb-5">
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+        <div class="row g-0">
+            <div class="col-md-5 bg-light d-flex align-items-center justify-content-center p-4">
+                <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/images/default-image.jpg" : Model.ImageUrl)" class="img-fluid rounded shadow" alt="@Model.Name" style="max-height: 500px; object-fit: contain;">
+            </div>
+
+            <div class="col-md-7 p-5">
+                <span class="badge bg-danger mb-2 fs-6 px-3 py-2">@Model.Category?.Name</span>
+
+                <h1 class="fw-bold text-dark mb-3">@Model.Name</h1>
+                <h2 class="text-danger fw-bold mb-4">@Model.Price.ToString("#,##0") <small class="text-muted fs-5">VNĐ</small></h2>
+
+                <div class="bg-light p-3 rounded-3 mb-4 border">
+                    <h5 class="fw-bold border-bottom pb-2 mb-3">⚙️ Thông số kỹ thuật</h5>
+                    <div class="row">
+                        <div class="col-6 mb-2 d-flex justify-content-between">
+                            <span class="text-muted">Cấp độ (Grade):</span>
+                            <span class="fw-bold">@(string.IsNullOrEmpty(Model.Grade) ? "N/A" : Model.Grade)</span>
+                        </div>
+                        <div class="col-6 mb-2 d-flex justify-content-between">
+                            <span class="text-muted">Tỉ lệ (Scale):</span>
+                            <span class="fw-bold">@(string.IsNullOrEmpty(Model.Scale) ? "N/A" : Model.Scale)</span>
+                        </div>
+                        <div class="col-12 mb-2 d-flex justify-content-between">
+                            <span class="text-muted">Hãng sản xuất:</span>
+                            <span class="fw-bold">@(string.IsNullOrEmpty(Model.Brand) ? "N/A" : Model.Brand)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="fw-bold mb-2">📝 Chi tiết sản phẩm</h5>
+                <p class="text-secondary lh-lg" style="white-space: pre-line;">
+                    @(string.IsNullOrEmpty(Model.Description) ? "Đang cập nhật mô tả cho sản phẩm này..." : Model.Description)
+                </p>
+
+                <div class="mt-4 pt-3 border-top">
+                    <button class="btn btn-danger btn-lg fw-bold px-5 me-2 shadow-sm">🛒 Thêm vào giỏ hàng</button>
+                    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-lg">Trở về</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

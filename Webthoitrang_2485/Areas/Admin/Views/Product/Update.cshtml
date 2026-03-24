@@ -1,0 +1,65 @@
+﻿@model Webthoitrang_2485.Models.Product
+
+@{
+    ViewData["Title"] = "Cập nhật Gundam";
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4 text-warning fw-bold">✏️ Cập nhật Thông tin Gundam</h2>
+
+    <form asp-action="Update" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="card p-4 shadow-sm border-0 rounded-3">
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label fw-bold">Tên Gundam</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label fw-bold">Giá (VNĐ)</label>
+                <input asp-for="Price" class="form-control" type="number" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label fw-bold">Cấp độ (Grade Gundam)</label>
+                <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select"></select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 mt-2">
+                <label asp-for="Description" class="form-label fw-bold">Mô tả chi tiết</label>
+                <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold">Cập nhật hình ảnh (Bỏ trống nếu muốn giữ ảnh cũ)</label>
+                <input type="file" name="imageUrl" class="form-control" accept="image/*" />
+
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <div class="mt-3 p-2 border rounded d-inline-block bg-light">
+                        <p class="mb-1 text-muted small fw-bold">Ảnh hiện tại:</p>
+                        <img src="@Model.ImageUrl" width="150" class="rounded shadow-sm" alt="Ảnh Gundam hiện tại">
+                    </div>
+                }
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-warning px-4 fw-bold text-dark">Lưu Thay Đổi</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Hủy & Quay lại</a>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

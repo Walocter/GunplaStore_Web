@@ -1,29 +1,109 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Webthoitrang_2485</title>
+    <title>🤖 @ViewData["Title"] - Gunpla Store - Unit Registration Terminal</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Webthoitrang_2485.styles.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --gunpla-dark-bg: #0f1218; /* Nền tối sâu */
+            --gunpla-base-panel: #1a1f29; /* Nền thẻ card */
+            --gunpla-cyan-glow: #00f2fe; /* Xanh glowing cyan */
+            --gunpla-red-glow: #ff2a6d; /* Đỏ glowing red */
+            --gunpla-border-grey: #2d3545; /* Viền xám */
+            --gunpla-text-primary: #e6e6e6; /* Chữ trắng xám */
+            --font-main: 'Roboto Condensed', sans-serif;
+            --font-header: 'Oswald', sans-serif;
+        }
+
+        body {
+            background-color: var(--gunpla-dark-bg);
+            /* Nền họa tiết lưới hex ẩn */
+            background-image: linear-gradient(0deg, rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('/images/site/hex-grid.png');
+            color: var(--gunpla-text-primary);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            display: flex;
+            flex-column: column;
+            min-vh-100: 100vh;
+        }
+
+        /* Nâng cấp Menu (Navbar) */
+        .navbar-gunpla {
+            background-color: var(--gunpla-base-panel) !important;
+            border-bottom: 2px solid var(--gunpla-border-grey);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .navbar-brand-gunpla {
+            font-family: var(--font-header);
+            font-size: 1.6rem;
+            color: var(--gunpla-red-glow) !important;
+            text-shadow: 0 0 10px var(--gunpla-red-glow);
+        }
+
+        .nav-link-gunpla {
+            color: #b0b0b0 !important;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+            .nav-link-gunpla:hover {
+                color: var(--gunpla-cyan-glow) !important;
+                text-shadow: 0 0 8px var(--gunpla-cyan-glow);
+            }
+
+        /* Nâng cấp Footer */
+        .footer-gunpla {
+            background-color: var(--gunpla-base-panel);
+            border-top: 2px solid var(--gunpla-border-grey);
+            color: #888;
+            margin-top: auto;
+            position: relative;
+        }
+    </style>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Webthoitrang_2485</a>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark navbar-gunpla navbar-fixed-top border-bottom box-shadow mb-3">
+            <div class="container">
+                <a class="navbar-brand navbar-brand-gunpla" asp-area="" asp-controller="Home" asp-action="Index">🤖 GUNPLA STORE</a>
+
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
+
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                    <ul class="navbar-nav flex-grow-1 ms-4">
+                        <li class="nav-item me-2">
+                            <a class="nav-link nav-link-gunpla" asp-area="" asp-controller="Home" asp-action="Index">🏠 Trang Chủ</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+
+                        @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link nav-link-gunpla text-warning-custom" asp-area="Admin" asp-controller="Product" asp-action="Index">📦 Quản lý Kho</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link nav-link-gunpla text-success-custom" asp-area="Admin" asp-controller="Product" asp-action="Add">➕ Thêm Gundam</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item ms-auto me-3">
+                            <a class="nav-link text-danger-custom fw-bold border border-danger rounded px-3" asp-area="" asp-controller="ShoppingCart" asp-action="Index">
+                                🛒 Giỏ Hàng
+                            </a>
                         </li>
                     </ul>
                     <partial name="_LoginPartial" />
@@ -31,15 +111,16 @@
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+
+    <div class="container mt-4 flex-grow-1">
+        <main role="main" class="pb-5 mb-5 mt-4">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Webthoitrang_2485 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="footer footer-gunpla text-muted mt-auto position-relative bg-light">
+        <div class="container text-center py-3">
+            &copy; 2026 - Gunpla Store - Unit Registration Terminal - <a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-danger text-decoration-none">Privacy Policy</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

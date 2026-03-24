@@ -1,0 +1,14 @@
+﻿@model int
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="container mt-5 mb-5 text-center">
+    <div class="card p-5 shadow-sm border-0 bg-light">
+        <h1 class="text-success display-1 mb-3">🎉</h1>
+        <h2 class="text-success fw-bold">Cảm ơn bạn đã đặt hàng!</h2>
+        <p class="fs-5 mt-3">Đơn hàng của bạn đã được ghi nhận vào hệ thống.</p>
+        <p class="fs-5">Mã đơn hàng của bạn là: <strong>#@Model</strong></p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-danger mt-4 px-4">Tiếp tục mua sắm</a>
+    </div>
+</div>

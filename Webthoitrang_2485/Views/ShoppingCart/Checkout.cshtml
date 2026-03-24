@@ -1,0 +1,26 @@
+﻿@model Webthoitrang_2485.Models.Order
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<div class="container mt-5 mb-5">
+    <h2 class="text-danger fw-bold mb-4">📦 Thông tin Giao hàng</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm">
+                <form asp-action="Checkout" method="post">
+                    <div class="mb-3">
+                        <label asp-for="ShippingAddress" class="form-label fw-bold">Địa chỉ giao hàng chi tiết</label>
+                        <input asp-for="ShippingAddress" class="form-control" placeholder="Số nhà, Tên đường, Phường/Xã, Quận/Huyện..." required />
+                        <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Notes" class="form-label fw-bold">Ghi chú cho shipper (Tùy chọn)</label>
+                        <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Giao giờ hành chính, gọi trước khi giao..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100 fw-bold fs-5">✅ Xác nhận Đặt hàng</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

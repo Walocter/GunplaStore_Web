@@ -1,41 +1,69 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<Webthoitrang_2485.Models.Product>
+
+@{
+    ViewData["Title"] = "Trang Chủ";
 }
 
-<div class="container text-center mt-5">
-
-    <h1 class="display-4 mb-4">SHOP HOANG TUNG</h1>
-
-    <p class="lead mb-5">
-        Quản lý sản phẩm thời trang dễ dàng
-    </p>
-
-    <div class="row justify-content-center">
-
-        <div class="col-md-3 mb-4">
-            <a asp-controller="Product" asp-action="Index" class="text-decoration-none">
-                <div class="card shadow home-card">
-                    <div class="card-body">
-                        <h3>📦</h3>
-                        <h5>Product List</h5>
-                        <p>Xem tất cả sản phẩm</p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="col-md-3 mb-4">
-            <a asp-controller="Product" asp-action="Add" class="text-decoration-none">
-                <div class="card shadow home-card">
-                    <div class="card-body">
-                        <h3>➕</h3>
-                        <h5>Add Product</h5>
-                        <p>Thêm sản phẩm mới</p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
+<div class="container mt-5 mb-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-danger">GUNPLA STORE</h1>
+        <p class="text-muted fs-5">Hệ thống phân phối mô hình Gundam hàng đầu</p>
     </div>
 
+    <div class="card shadow-sm border-0 mb-5 bg-light">
+        <div class="card-body">
+            <form asp-action="Index" method="get" class="row g-2 align-items-center">
+                <div class="col-md-4">
+                    <input type="text" name="searchString" class="form-control" placeholder="Tên Gundam (VD: Aerial)..." />
+                </div>
+                <div class="col-md-3">
+                    <select name="categoryId" class="form-select" asp-items="ViewBag.Categories">
+                        <option value="">-- Tất cả Series/Dòng --</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <input type="number" name="minPrice" class="form-control" placeholder="Giá từ..." />
+                    <input type="number" name="maxPrice" class="form-control" placeholder="Đến giá..." />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-danger w-100 fw-bold">Tìm kiếm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/default-image.jpg" : item.ImageUrl)" class="card-img-top p-2" alt="@item.Name" style="height: 250px; object-fit: cover;">
+
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">@item.Name</h5>
+
+                            <p class="card-text text-muted small" style="line-height: 1.4;">
+                                @(string.IsNullOrEmpty(item.Description) ? "Đang cập nhật thông tin chi tiết..." : (item.Description.Length > 80 ? item.Description.Substring(0, 80) + "..." : item.Description))
+                            </p>
+
+                            <h5 class="text-danger fw-bold mt-3">@item.Price.ToString("#,##0") VNĐ</h5>
+                        </div>
+
+                        <div class="card-footer bg-white border-top-0 d-flex gap-2 pb-3">
+                            <a asp-area="Admin" asp-controller="Product" asp-action="Display" asp-route-id="@item.Id" class="btn btn-outline-secondary w-50">Chi tiết</a>
+                            <a asp-controller="ShoppingCart" asp-action="AddToCart" asp-route-productId="@item.Id" asp-route-quantity="1" class="btn btn-danger w-50 fw-bold">🛒 Thêm</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5">
+                <p class="text-muted fs-5">Chưa có mẫu Gundam nào trong kho hoặc không tìm thấy kết quả phù hợp.</p>
+            </div>
+        }
+    </div>
 </div>
